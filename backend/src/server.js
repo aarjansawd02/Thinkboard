@@ -16,12 +16,6 @@ app.use(
 app.use(express.json()); //this middleware will parse json body
 app.use(rateLimiter);
 
-
-// simple custom middleware
-// app.use((req,res,next) =>{
-//   console.log(`req methon is ${req.method} req URL is ${req.url}`)
-//     next();
-// });
 app.use("/api/notes", notesRoutes);
 
 connectDB().then(() =>{
